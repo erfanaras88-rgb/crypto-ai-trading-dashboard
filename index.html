@@ -19,6 +19,13 @@ main{max-width:900px;margin:auto}.panel{background:var(--panel);border:1px solid
 <body><main>
 <header><div><h1>Crypto AI Analyst</h1><small>داشبورد تحلیل تکنیکال رمزارزها</small></div><button id="themeBtn">روشنایی</button></header>
 <section class="panel">
+<section class="panel" id="wallet">
+ <div class="row" style="justify-content:space-between"><div><h3 style="margin:0 0 5px">کیف پول NemoDa</h3><small class="muted">موجودی و پرداخت اشتراک‌ها</small></div><span class="badge">در حال آماده‌سازی امن</span></div>
+ <div class="metric" style="margin-top:12px"><small>موجودی کیف پول</small><b style="font-size:24px;margin-top:8px">پس از راه‌اندازی حساب کاربری نمایش داده می‌شود</b><small class="muted">موجودی ساختگی نمایش داده نمی‌شود.</small></div>
+ <div class="row" style="margin-top:12px"><button type="button" disabled aria-disabled="true">شارژ کیف پول — به‌زودی</button><button type="button" disabled aria-disabled="true">پرداخت اشتراک — به‌زودی</button></div>
+ <p class="notice">فعلاً ورود کاربران، اتصال درگاه رسمی و تأیید پرداخت سمت سرور فعال نشده است؛ بنابراین شارژ و برداشت عمداً غیرفعال‌اند. نسخه اول فقط برای پرداخت اشتراک‌های NemoDa است و برداشت نقدی یا انتقال به کاربران دیگر ندارد. تراکنش فقط پس از تأیید قطعی درگاه ثبت می‌شود.</p>
+ <div id="walletTransactions" class="muted" aria-live="polite">تاریخچه تراکنش‌ها پس از فعال‌شدن ورود امن در این قسمت نمایش داده می‌شود.</div>
+</section>
 <div class="row"><input id="coinSearch" type="search" placeholder="جست‌وجوی ارز یا جفت‌ارز…" aria-label="جست‌وجوی رمزارز" style="min-width:180px;flex:1;background:#1b2940;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px"><select id="symbol" aria-label="انتخاب جفت‌ارز" style="min-width:150px"><option value="BTCUSDT">در حال بارگذاری فهرست ارزها…</option></select>
 <select id="interval"><option value="15m">۱۵ دقیقه</option><option value="1h" selected>۱ ساعت</option><option value="4h">۴ ساعت</option><option value="1d">روزانه</option><option value="1w">هفتگی</option></select>
 <button id="refresh">به‌روزرسانی</button></div>
