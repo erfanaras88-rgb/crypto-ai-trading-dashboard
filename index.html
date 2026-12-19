@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="داشبورد اولیه تحلیل تکنیکال رمزارزها">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Crypto AI Analyst</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121c2d;--line:#25334a;--text:#e8eef8;--muted:#93a4bb;--accent:#48d6b5;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px}h1{font-size:20px;margin:0}small,.muted{color:var(--muted)}button,select{background:#1b2940;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+main{max-width:900px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}.price{font-size:28px;font-weight:700;margin:8px 0}.positive{color:var(--accent)}.negative{color:var(--red)}
+#chart{height:310px;width:100%;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0d1728;border-radius:12px;padding:12px}.metric b{display:block;font-size:18px;margin-top:6px}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#1b2940;font-size:12px}.signal{font-size:18px;font-weight:700}.notice{font-size:12px;line-height:1.9;color:var(--muted)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<header><div><h1>Crypto AI Analyst</h1><small>داشبورد تحلیل تکنیکال رمزارزها</small></div><button id="themeBtn">روشنایی</button></header>
+<section class="panel">
+<div class="row"><select id="symbol"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option><option>BNBUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>AVAXUSDT</option><option>ADAUSDT</option><option>LINKUSDT</option></select>
+<select id="interval"><option value="15m">۱۵ دقیقه</option><option value="1h" selected>۱ ساعت</option><option value="4h">۴ ساعت</option><option value="1d">روزانه</option><option value="1w">هفتگی</option></select>
+<button id="refresh">به‌روزرسانی</button></div>
+<div class="price" id="price">در حال دریافت قیمت…</div><span id="change" class="badge">—</span><small id="updated" class="muted" style="margin-right:8px"></small>
+<div id="chart"></div>
+</section>
+<section class="panel"><h3>شاخص‌های تکنیکال</h3><div class="grid">
+<div class="metric"><small>EMA 20</small><b id="ema20">—</b></div><div class="metric"><small>EMA 50</small><b id="ema50">—</b></div><div class="metric"><small>RSI 14</small><b id="rsi">—</b></div><div class="metric"><small>MACD</small><b id="macd">—</b></div>
+</div></section>
+<section class="panel"><h3>جمع‌بندی الگوریتمی</h3><div class="signal" id="signal">در انتظار داده…</div><p id="summary" class="muted">پس از دریافت کندل‌ها، شاخص‌ها محاسبه می‌شوند.</p><div class="grid"><div class="metric"><small>سناریوی صعودی</small><b id="bull">—</b></div><div class="metric"><small>سناریوی نزولی</small><b id="bear">—</b></div></div></section>
+<section class="panel notice">⚠️ این نسخه یک نمونه‌ی اولیه و آموزشی است. امتیازها بر اساس چند قاعده‌ی ساده محاسبه می‌شوند و پیش‌بینی قطعی یا توصیه‌ی خریدوفروش نیستند. داده‌ها از API عمومی Binance دریافت می‌شوند؛ شاخص‌هایی مانند Open Interest، Funding، Liquidations و مدل هوش مصنوعی آموزش‌دیده هنوز متصل نشده‌اند. قبل از هر تصمیم مالی، داده‌ها و ریسک را مستقل بررسی کنید.</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let chart,candleSeries;
+function initChart(){if(!window.LightweightCharts)return;chart=LightweightCharts.createChart($('chart'),{width:$('chart').clientWidth,height:310,layout:{background:{color:'#121c2d'},textColor:'#aab8ca'},grid:{vertLines:{color:'#1e2b40'},horzLines:{color:'#1e2b40'}},rightPriceScale:{borderColor:'#25334a'},timeScale:{borderColor:'#25334a',timeVisible:true}});candleSeries=chart.addCandlestickSeries({upColor:'#48d6b5',downColor:'#ff6b78',borderVisible:false,wickUpColor:'#48d6b5',wickDownColor:'#ff6b78'});window.addEventListener('resize',()=>chart.applyOptions({width:$('chart').clientWidth}));}
+const ema=(a,p)=>{let k=2/(p+1),v=a[0];return a.map((x,i)=>v=i===0?x:x*k+v*(1-k))};
+function rsi(a,p=14){if(a.length<=p)return 50;let gains=0,loss=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];if(d>0)gains+=d;else loss-=d}let ag=gains/p,al=loss/p;for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p}return al===0?100:100-100/(1+ag/al)}
+function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:4})}
+async function load(){let s=$('symbol').value,iv=$('interval').value;$('price').textContent='در حال دریافت…';try{let [ticker,raw]=await Promise.all([fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+s).then(r=>{if(!r.ok)throw Error('API');return r.json()}),fetch('https://api.binance.com/api/v3/klines?symbol='+s+'&interval='+iv+'&limit=250').then(r=>{if(!r.ok)throw Error('API');return r.json()})]);let candles=raw.map(x=>({time:x[0]/1000,open:+x[1],high:+x[2],low:+x[3],close:+x[4]}));if(candleSeries)candleSeries.setData(candles);if(chart)chart.timeScale().fitContent();let closes=candles.map(x=>x.close),e20=ema(closes,20),e50=ema(closes,50),rv=rsi(closes),m=ema(closes,12).at(-1)-ema(closes,26).at(-1),last=closes.at(-1),score=(last>e20.at(-1)?1:-1)+(e20.at(-1)>e50.at(-1)?1:-1)+(rv>55?1:rv<45?-1:0)+(m>0?1:-1);$('price').textContent=fmt(+ticker.lastPrice)+' USDT';let pct=+ticker.priceChangePercent;$('change').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'% در ۲۴ ساعت';$('change').className='badge '+(pct>=0?'positive':'negative');$('ema20').textContent=fmt(e20.at(-1));$('ema50').textContent=fmt(e50.at(-1));$('rsi').textContent=rv.toFixed(1);$('macd').textContent=fmt(m);$('signal').textContent=score>=2?'تمایل صعودی':score<=-2?'تمایل نزولی':'خنثی';$('summary').textContent='امتیاز قاعده‌محور: '+score+' از ۴. این جمع‌بندی صرفاً از EMA، RSI و MACD ساخته شده است.';let atr=candles.slice(-14).reduce((z,c)=>z+(c.high-c.low),0)/14;$('bull').textContent=fmt(last+1.5*atr)+' USDT';$('bear').textContent=fmt(last-1.5*atr)+' USDT';$('updated').textContent='آخرین به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR')}catch(e){$('price').textContent='خطا در دریافت داده؛ دوباره تلاش کنید.';$('summary').textContent='ممکن است API در دسترس نباشد یا اتصال اینترنت محدود باشد.'}}
+$('refresh').onclick=load;$('symbol').onchange=load;$('interval').onchange=load;$('themeBtn').onclick=()=>{let light=document.body.dataset.theme!=='light';document.body.dataset.theme=light?'light':'dark';document.documentElement.style.colorScheme=light?'light':'dark';document.documentElement.style.setProperty('--bg',light?'#f2f5fa':'#0b1220');document.documentElement.style.setProperty('--panel',light?'#fff':'#121c2d');document.documentElement.style.setProperty('--text',light?'#172033':'#e8eef8');document.documentElement.style.setProperty('--line',light?'#d8dfeb':'#25334a');if(chart)chart.applyOptions({layout:{background:{color:light?'#fff':'#121c2d'},textColor:light?'#27364d':'#aab8ca'}})};
+initChart();load();setInterval(load,60000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
