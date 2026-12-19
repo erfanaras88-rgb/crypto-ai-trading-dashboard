@@ -1,0 +1,8 @@
+name = "nemoda-ai-api"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[vars]
+AI_MODEL = "gpt-4.1-mini"
+# پس از انتشار سایت، ALLOWED_ORIGIN را در تنظیمات Worker به آدرس دقیق GitHub Pages تغییر بده.
+# هرگز کلیدها را در این فایل ننویس؛ از wrangler secret استفاده کن.
